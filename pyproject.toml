@@ -31,7 +31,7 @@ dynamic = ["version"]
 "Source Code"       = "https://github.com/laromicas/datoso_plugin_internetarchive"
 
 [tool.setuptools]
-packages = ["datoso_plugin_internetarchive"]
+packages = ["datoso_plugin_internetarchive", "datoso_fetch_internetarchive"]
 license-files = ["LICENSE"]
 include-package-data = true
 
