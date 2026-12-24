@@ -20,7 +20,6 @@ if TYPE_CHECKING:
 __all__ = ['fetch_item', 'list_files']
 
 SITE = 'https://archive.org'
-WORKERS = 10
 
 
 def list_files(  # noqa: PLR0913
@@ -56,7 +55,7 @@ def fetch_item(ctx: FetchContext, item: str, folder: str = '', *, into: str = ''
         except (DownloadError, SeedFetchError) as exc:
             return str(exc)
         return None
-    with ThreadPoolExecutor(max_workers=WORKERS) as pool:
+    with ThreadPoolExecutor(max_workers=ctx.workers) as pool:
         errors = [error for error in pool.map(fetch_file, files) if error]
     if len(errors) == len(files):
         raise SeedFetchError('; '.join(errors))
