@@ -1,34 +1,29 @@
-![Datoso](https://github.com/laromicas/datoso/blob/master/bearlogo.png)
+# Datoso Fetch Internet Archive
 
-# Datoso Plugin InternetArchive
+A library for the seeds of [datoso](https://github.com/laromicas/datoso): it downloads the DAT packs of an
+[archive.org](https://archive.org) item.
 
-Datoso is a WIP Python command line tool to download and organize your Dat Roms.
-As today the tool supports dat-omatic, redump, and translated-english dats.
-It merges all the dats in a tree folder structure thought to use with Emulators rather than dats.
-The dat file format must be compatible with [ROMVault](https://www.romvault.com/).
+It is installed with the seeds that use it (`enhanced`, `private`, `translatedenglish`, `vpinmame`). In a seed:
 
-Datoso Plugin InternetArchive is a helper plugin for other seed plugins for datoso.
+```python
+from datoso_fetch_internetarchive import fetch_item
 
-## Installation
+def fetch(ctx):
+    fetch_item(ctx, 'my-item', 'DATs')
+```
 
-Datoso requires python 3.11+.
+## The old name
 
-datoso_plugin_internetarchive will be installed automatically when a seed need it.
+Until 2.0.0b3 this package was `datoso_plugin_internetarchive`. The seeds from 2.0.0b4 do not need it. If you remove it,
+reinstall this one, because 2.0.0b3 of the old package has files with the same name:
 
+```bash
+pip uninstall datoso_plugin_internetarchive
+pip install --force-reinstall --no-deps --pre datoso_fetch_internetarchive
+```
 
-## Usage
-
-Check [Datoso](https://github.com/laromicas/datoso) for usage.
-
-## TODO
-
--   Tests
-
-## Contributing
-
-Pull requests are welcome. For major changes, please open an issue first to discuss what you would like to change.
-Please make sure to update tests as appropriate.
+datoso 1.x still uses the old package (`<2`).
 
 ## License
 
-[MIT](https://choosealicense.com/licenses/mit/)
+[MIT](LICENSE)
