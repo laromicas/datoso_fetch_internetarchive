@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 
 [project]
-name        = "datoso_plugin_internetarchive"
-description = "Python command line tool to download and organize your Rom Dat files."
+name        = "datoso_fetch_internetarchive"
+description = "Download the DAT packs of archive.org for the seeds of datoso."
 readme      = "README.md"
 requires-python = ">=3.11"
 license     = {text = "MIT License"}
@@ -28,12 +28,12 @@ dependencies = [
 dynamic = ["version"]
 
 [project.urls]
-"Source Code"       = "https://github.com/laromicas/datoso_plugin_internetarchive"
+"Source Code"       = "https://github.com/laromicas/datoso_fetch_internetarchive"
 
 [tool.setuptools]
-packages = ["datoso_plugin_internetarchive", "datoso_fetch_internetarchive"]
+packages = ["datoso_fetch_internetarchive"]
 license-files = ["LICENSE"]
 include-package-data = true
 
 [tool.setuptools.dynamic]
-version = {attr = "datoso_plugin_internetarchive.__version__"}
+version = {attr = "datoso_fetch_internetarchive.__version__"}

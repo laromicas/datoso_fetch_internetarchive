@@ -34,7 +34,7 @@ jobs:
           import importlib
           import pkgutil
 
-          import datoso_plugin_internetarchive as package
+          import datoso_fetch_internetarchive as package
 
           for module in pkgutil.walk_packages(package.__path__, package.__name__ + '.'):
               importlib.import_module(module.name)

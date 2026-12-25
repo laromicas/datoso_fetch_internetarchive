@@ -18,6 +18,7 @@ if TYPE_CHECKING:
     from datoso.seed import FetchContext
 
 __all__ = ['fetch_item', 'list_files']
+__version__ = '2.0.0b3'
 
 SITE = 'https://archive.org'
 
